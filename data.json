@@ -1,0 +1,474 @@
+{
+  "heroSlider": [
+    {
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&h=600&fit=crop&crop=center",
+      "alt": "Nokia XR21",
+      "title": "Nokia XR21"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&h=600&fit=crop&crop=center",
+      "alt": "Galaxy Z Flip 5",
+      "title": "Galaxy Z Flip 5"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=800&h=600&fit=crop&crop=center",
+      "alt": "iPhone 15 Plus",
+      "title": "iPhone 15 Plus"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Nokia",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=250&fit=crop&crop=center",
+      "description": "Discover durable and reliable Nokia smartphones with cutting-edge technology and exceptional build quality.",
+      "link": "#nokia"
+    },
+    {
+      "name": "Samsung",
+      "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=250&fit=crop&crop=center",
+      "description": "Innovative features and stunning displays from Samsung with industry-leading camera technology.",
+      "link": "#samsung"
+    },
+    {
+      "name": "Apple",
+      "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=300&h=250&fit=crop&crop=center",
+      "description": "Seamless integration and premium performance with Apple iPhones and their ecosystem.",
+      "link": "#apple"
+    }
+  },
+  "comparisons": {
+    "categories": [
+      {
+        "id": "performance",
+        "name": "Performance",
+        "icon": "bi-cpu",
+        "fields": ["processor", "ram", "storage", "antutu_score", "gpu"]
+      },
+      {
+        "id": "display",
+        "name": "Display",
+        "icon": "bi-display",
+        "fields": ["screen_size", "resolution", "refresh_rate", "brightness", "display_type"]
+      },
+      {
+        "id": "camera",
+        "name": "Camera",
+        "icon": "bi-camera",
+        "fields": ["main_camera", "ultra_wide", "telephoto", "front_camera", "video_recording"]
+      },
+      {
+        "id": "battery",
+        "name": "Battery & Charging",
+        "icon": "bi-battery-charging",
+        "fields": ["battery_capacity", "charging_speed", "wireless_charging", "battery_life"]
+      },
+      {
+        "id": "design",
+        "name": "Design & Build",
+        "icon": "bi-phone",
+        "fields": ["weight", "thickness", "build_material", "water_resistance", "colors"]
+      },
+      {
+        "id": "connectivity",
+        "name": "Connectivity",
+        "icon": "bi-wifi",
+        "fields": ["network", "wifi", "bluetooth", "nfc", "usb"]
+      }
+    ],
+    "allPhones": {
+      "nokia_xr21": {
+        "brand": "Nokia",
+        "name": "Nokia XR21",
+        "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&crop=center",
+        "price": 499,
+        "launch_date": "2023-05",
+        "overall_score": 78,
+        "specs": {
+          "processor": "Snapdragon 695 5G",
+          "ram": "6GB",
+          "storage": "128GB",
+          "antutu_score": 385000,
+          "gpu": "Adreno 619",
+          "screen_size": "6.67\"",
+          "resolution": "2400x1080",
+          "refresh_rate": "120Hz",
+          "brightness": "550 nits",
+          "display_type": "IPS LCD",
+          "main_camera": "64MP",
+          "ultra_wide": "8MP",
+          "telephoto": "None",
+          "front_camera": "16MP",
+          "video_recording": "4K@30fps",
+          "battery_capacity": "4630mAh",
+          "charging_speed": "33W",
+          "wireless_charging": "15W",
+          "battery_life": "24 hours",
+          "weight": "231g",
+          "thickness": "10.4mm",
+          "build_material": "Aluminum frame, plastic back",
+          "water_resistance": "IP68",
+          "colors": ["Black", "Blue"],
+          "network": "5G, 4G LTE",
+          "wifi": "Wi-Fi 6",
+          "bluetooth": "5.1",
+          "nfc": "Yes",
+          "usb": "USB-C"
+        }
+      },
+      "nokia_g60": {
+        "brand": "Nokia",
+        "name": "Nokia G60 5G",
+        "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300&h=200&fit=crop&crop=center",
+        "price": 299,
+        "launch_date": "2022-09",
+        "overall_score": 72,
+        "specs": {
+          "processor": "Snapdragon 695 5G",
+          "ram": "4GB",
+          "storage": "64GB",
+          "antutu_score": 380000,
+          "gpu": "Adreno 619",
+          "screen_size": "6.58\"",
+          "resolution": "2408x1080",
+          "refresh_rate": "120Hz",
+          "brightness": "450 nits",
+          "display_type": "IPS LCD",
+          "main_camera": "50MP",
+          "ultra_wide": "5MP",
+          "telephoto": "2MP depth",
+          "front_camera": "8MP",
+          "video_recording": "1080p@30fps",
+          "battery_capacity": "4500mAh",
+          "charging_speed": "20W",
+          "wireless_charging": "No",
+          "battery_life": "22 hours",
+          "weight": "190g",
+          "thickness": "8.6mm",
+          "build_material": "Plastic",
+          "water_resistance": "IP54",
+          "colors": ["Black", "Ice Blue", "Pure White"],
+          "network": "5G, 4G LTE",
+          "wifi": "Wi-Fi 5",
+          "bluetooth": "5.1",
+          "nfc": "Yes",
+          "usb": "USB-C"
+        }
+      },
+      "galaxy_s23": {
+        "brand": "Samsung",
+        "name": "Samsung Galaxy S23",
+        "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=180&fit=crop&crop=center",
+        "price": 799,
+        "launch_date": "2023-02",
+        "overall_score": 92,
+        "specs": {
+          "processor": "Snapdragon 8 Gen 2",
+          "ram": "8GB",
+          "storage": "128GB",
+          "antutu_score": 1200000,
+          "gpu": "Adreno 740",
+          "screen_size": "6.1\"",
+          "resolution": "2340x1080",
+          "refresh_rate": "120Hz",
+          "brightness": "1750 nits",
+          "display_type": "Dynamic AMOLED 2X",
+          "main_camera": "50MP",
+          "ultra_wide": "12MP",
+          "telephoto": "10MP 3x zoom",
+          "front_camera": "12MP",
+          "video_recording": "8K@24fps",
+          "battery_capacity": "3900mAh",
+          "charging_speed": "25W",
+          "wireless_charging": "15W",
+          "battery_life": "20 hours",
+          "weight": "168g",
+          "thickness": "7.6mm",
+          "build_material": "Aluminum frame, Gorilla Glass Victus 2",
+          "water_resistance": "IP68",
+          "colors": ["Phantom Black", "Cream", "Green", "Lavender"],
+          "network": "5G, 4G LTE",
+          "wifi": "Wi-Fi 6E",
+          "bluetooth": "5.3",
+          "nfc": "Yes",
+          "usb": "USB-C 3.2"
+        }
+      },
+      "iphone_15_pro": {
+        "brand": "Apple",
+        "name": "iPhone 15 Pro",
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&h=220&fit=crop&crop=center",
+        "price": 999,
+        "launch_date": "2023-09",
+        "overall_score": 95,
+        "specs": {
+          "processor": "A17 Pro",
+          "ram": "8GB",
+          "storage": "128GB",
+          "antutu_score": 1500000,
+          "gpu": "6-core GPU",
+          "screen_size": "6.1\"",
+          "resolution": "2556x1179",
+          "refresh_rate": "120Hz ProMotion",
+          "brightness": "2000 nits",
+          "display_type": "Super Retina XDR OLED",
+          "main_camera": "48MP",
+          "ultra_wide": "12MP",
+          "telephoto": "12MP 3x zoom",
+          "front_camera": "12MP TrueDepth",
+          "video_recording": "4K ProRes",
+          "battery_capacity": "3274mAh",
+          "charging_speed": "20W",
+          "wireless_charging": "15W MagSafe",
+          "battery_life": "23 hours",
+          "weight": "187g",
+          "thickness": "8.25mm",
+          "build_material": "Titanium frame, Ceramic Shield",
+          "water_resistance": "IP68",
+          "colors": ["Natural Titanium", "Blue Titanium", "White Titanium", "Black Titanium"],
+          "network": "5G, 4G LTE",
+          "wifi": "Wi-Fi 6E",
+          "bluetooth": "5.3",
+          "nfc": "Yes",
+          "usb": "USB-C 3.0"
+        }
+      },
+      "iphone_15": {
+        "brand": "Apple",
+        "name": "iPhone 15",
+        "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=220&fit=crop&crop=center",
+        "price": 799,
+        "launch_date": "2023-09",
+        "overall_score": 88,
+        "specs": {
+          "processor": "A16 Bionic",
+          "ram": "6GB",
+          "storage": "128GB",
+          "antutu_score": 1350000,
+          "gpu": "5-core GPU",
+          "screen_size": "6.1\"",
+          "resolution": "2556x1179",
+          "refresh_rate": "60Hz",
+          "brightness": "2000 nits",
+          "display_type": "Super Retina XDR OLED",
+          "main_camera": "48MP",
+          "ultra_wide": "12MP",
+          "telephoto": "None",
+          "front_camera": "12MP TrueDepth",
+          "video_recording": "4K@60fps",
+          "battery_capacity": "3349mAh",
+          "charging_speed": "20W",
+          "wireless_charging": "15W MagSafe",
+          "battery_life": "20 hours",
+          "weight": "171g",
+          "thickness": "7.80mm",
+          "build_material": "Aluminum frame, Ceramic Shield",
+          "water_resistance": "IP68",
+          "colors": ["Blue", "Pink", "Yellow", "Green", "Black"],
+          "network": "5G, 4G LTE",
+          "wifi": "Wi-Fi 6",
+          "bluetooth": "5.3",
+          "nfc": "Yes",
+          "usb": "USB-C 2.0"
+        }
+      }
+    }
+  },
+  "nokia": [
+    {
+      "name": "Nokia XR21",
+      "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&crop=center",
+      "specs": {
+        "display": "6.67\" 120Hz",
+        "camera": "64MP",
+        "battery": "4630mAh"
+      }
+    },
+    {
+      "name": "Nokia G60 5G",
+      "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300&h=200&fit=crop&crop=center",
+      "specs": {
+        "display": "6.58\" 120Hz",
+        "camera": "50MP",
+        "battery": "4500mAh"
+      }
+    },
+    {
+      "name": "Nokia 2780 Flip",
+      "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=200&fit=crop&crop=center",
+      "specs": {
+        "display": "2.7\"",
+        "camera": "5MP",
+        "battery": "1450mAh"
+      }
+    },
+    {
+      "name": "Nokia 8110 4G",
+      "image": "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=300&h=200&fit=crop&crop=center",
+      "specs": {
+        "display": "2.4\"",
+        "camera": "2MP",
+        "battery": "1500mAh"
+      }
+    },
+    {
+      "name": "Nokia G42 5G",
+      "image": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=300&h=200&fit=crop&crop=center",
+      "specs": {
+        "display": "6.56\" 90Hz",
+        "camera": "50MP",
+        "battery": "5000mAh"
+      }
+    }
+  ],
+  "samsung": [
+    {
+      "name": "Galaxy Z Flip 5",
+      "image": "https://images.unsplash.com/photo-1601593346740-925612772716?w=400&h=300&fit=crop&crop=center",
+      "featured": true,
+      "badge": "Foldable",
+      "specs": {
+        "display": "6.7\" AMOLED",
+        "camera": "50MP + 12MP",
+        "battery": "3700mAh"
+      },
+      "cardType": "large"
+    },
+    {
+      "name": "Galaxy S23",
+      "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=180&fit=crop&crop=center",
+      "specs": {
+        "display": "6.2\" Dynamic AMOLED",
+        "camera": "50MP Triple",
+        "battery": "3900mAh"
+      },
+      "cardType": "small"
+    },
+    {
+      "name": "Galaxy S23 Plus",
+      "image": "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=300&h=180&fit=crop&crop=center",
+      "specs": {
+        "display": "6.6\" Dynamic AMOLED",
+        "camera": "50MP Triple",
+        "battery": "4700mAh"
+      },
+      "cardType": "small"
+    },
+    {
+      "name": "Galaxy S23 Ultra",
+      "image": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=300&h=180&fit=crop&crop=center",
+      "specs": {
+        "display": "6.8\" Dynamic AMOLED",
+        "camera": "200MP Quad",
+        "battery": "5000mAh"
+      },
+      "cardType": "small"
+    },
+    {
+      "name": "Galaxy Z Fold5",
+      "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=180&fit=crop&crop=center",
+      "specs": {
+        "display": "7.6\" Foldable",
+        "camera": "50MP Triple",
+        "battery": "4400mAh"
+      },
+      "cardType": "small"
+    }
+  ],
+  "apple": {
+    "featured": {
+      "name": "iPhone 15 Pro Max",
+      "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=500&fit=crop&crop=center",
+      "badge": "Pro Max",
+      "description": "The ultimate iPhone experience with titanium design, advanced camera system, and A17 Pro chip.",
+      "features": [
+        {
+          "icon": "bi-cpu",
+          "title": "A17 Pro Chip",
+          "subtitle": "3nm Technology"
+        },
+        {
+          "icon": "bi-camera",
+          "title": "Pro Camera",
+          "subtitle": "48MP Main + 12MP Ultra Wide + 12MP Telephoto"
+        },
+        {
+          "icon": "bi-display",
+          "title": "Super Retina XDR",
+          "subtitle": "6.7\" ProMotion Display"
+        },
+        {
+          "icon": "bi-battery-charging",
+          "title": "All-Day Battery",
+          "subtitle": "Up to 29 hours video"
+        }
+      ]
+    },
+    "models": [
+      {
+        "name": "iPhone 15 Pro",
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&h=220&fit=crop&crop=center",
+        "badge": "Pro",
+        "specs": {
+          "display": "6.1\" Super Retina XDR",
+          "chip": "A17 Pro",
+          "camera": "48MP Pro System"
+        }
+      },
+      {
+        "name": "iPhone 15 Plus",
+        "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=300&h=220&fit=crop&crop=center",
+        "specs": {
+          "display": "6.7\" Super Retina XDR",
+          "chip": "A16 Bionic",
+          "camera": "48MP Main + 12MP Ultra Wide"
+        }
+      },
+      {
+        "name": "iPhone 15",
+        "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=220&fit=crop&crop=center",
+        "specs": {
+          "display": "6.1\" Super Retina XDR",
+          "chip": "A16 Bionic",
+          "camera": "48MP Main + 12MP Ultra Wide"
+        }
+      },
+      {
+        "name": "iPhone 14",
+        "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=220&fit=crop&crop=center",
+        "specs": {
+          "display": "6.1\" Super Retina XDR",
+          "chip": "A15 Bionic",
+          "camera": "12MP Dual System"
+        }
+      }
+    ]
+  },
+  "contact": {
+    "company": "Aptech Computer Education",
+    "address": "Plot 5-C, Shahrah-e-Faisal, Karachi, Sindh, Pakistan",
+    "phone": "+92 21 34311747",
+    "alternatePhone": "+92 21 34524571",
+    "email": "info@aptech.pk",
+    "website": "https://www.aptech.pk",
+    "businessHours": "Monday - Saturday: 9:00 AM - 6:00 PM PKT",
+    "support": "Student Support & Career Guidance Available",
+    "description": "Leading Computer Education Institute in Karachi",
+    "socialMedia": {
+      "facebook": "https://www.facebook.com/AptechPakistan",
+      "twitter": "https://twitter.com/AptechPakistan",
+      "linkedin": "https://www.linkedin.com/company/aptech-pakistan"
+    }
+  },
+  "maps": {
+    "title": "Aptech Computer Education - Karachi",
+    "description": "Visit our main campus located at Shahrah-e-Faisal, Karachi",
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.4836394147996!2d67.0707613!3d24.8741154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e06651d4bbf%3A0x9cf92f44555a0c23!2sAptech%20Computer%20Education%20-%20Shahrah-e-Faisal!5e0!3m2!1sen!2s!4v1703765234567!5m2!1sen!2s",
+    "directionsUrl": "https://maps.google.com/?q=Aptech+Computer+Education+Shahrah+e+Faisal+Karachi",
+    "coordinates": {
+      "latitude": 24.8741154,
+      "longitude": 67.0707613
+    },
+    "address": "Plot 5-C, Shahrah-e-Faisal, Karachi, Sindh, Pakistan",
+    "landmark": "Near Metropole Hotel, Shahrah-e-Faisal"
+  }
+}

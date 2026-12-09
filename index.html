@@ -1,0 +1,3317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CellInfo - Your Mobile Phone Information Hub</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #000000;
+      --secondary-color: #1a1a1a;
+      --accent-color: #434343;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255,255,255,0.7);
+      --bg-light: #1a1a1a;
+      --gradient-primary: linear-gradient(135deg, #434343 0%, #000000 100%);
+      --gradient-secondary: linear-gradient(135deg, #2a2a2a 0%, #000000 100%);
+      --shadow-light: 0 2px 10px rgba(0,0,0,0.3);
+      --shadow-medium: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--gradient-primary);
+      background-attachment: fixed;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-light);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #ffffff !important;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      font-weight: 500;
+      margin: 0 0.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 50%;
+      background: var(--gradient-primary);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: var(--gradient-primary);
+      padding: 120px 0;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    /* Carousel Styling */
+    .carousel-item {
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .carousel-item img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 80px;
+      border-bottom-left-radius: 80px;
+      border-bottom-right-radius: 10px;
+      box-shadow: var(--shadow-medium);
+      transition: all 0.4s ease;
+    }
+    
+    .carousel-item img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      border-top-right-radius: 100px;
+      border-bottom-left-radius: 100px;
+    }
+    
+    .carousel-inner {
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Section Styling */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--text-primary);
+      position: relative;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+    }
+
+    /* Card Styling */
+    .brand-card {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s ease;
+      height: 100%;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary);
+      backdrop-filter: blur(6px);
+    }
+
+    .brand-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .brand-card img {
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .brand-card .card-body {
+      padding: 2rem;
+    }
+
+    .brand-card .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .brand-card .card-text {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.75rem 2rem;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Brand Sections */
+    .brand-section {
+      padding: 80px 0;
+      position: relative;
+      background-attachment: fixed;
+    }
+
+    .nokia-section {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .samsung-section {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .apple-section {
+      background: linear-gradient(135deg, #434343 0%, #000000 100%);
+      color: white;
+    }
+
+    .phone-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      height: 100%;
+      color: white !important;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .phone-card img {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .phone-card .card-body {
+      padding: 1.5rem;
+    }
+
+    .phone-card .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: white !important;
+    }
+
+    .phone-card .card-text {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+      color: rgba(255,255,255,0.8) !important;
+    }
+
+    .btn-light {
+      background: white;
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      background: rgba(255,255,255,0.95);
+    }
+
+    /* Enhanced Styling for Samsung and Apple Sections */
+    .featured-phone {
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .feature-stat {
+      transition: transform 0.3s ease;
+    }
+
+    .feature-stat:hover {
+      transform: scale(1.05);
+    }
+
+    .premium-showcase img {
+      transition: transform 0.5s ease;
+    }
+
+    .premium-showcase:hover img {
+      transform: scale(1.02) rotate(1deg);
+    }
+
+    .premium-feature {
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .premium-feature:hover {
+      background: rgba(255,255,255,0.2) !important;
+      transform: translateY(-3px);
+    }
+
+    .apple-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white !important;
+    }
+
+    .apple-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .apple-card .card-title {
+      color: white !important;
+    }
+
+    .apple-specs .spec-item {
+      padding: 0.25rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .apple-specs .spec-item:last-child {
+      border-bottom: none;
+    }
+
+    .apple-specs .spec-item span {
+      color: white !important;
+    }
+
+    .apple-badge .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Features Section */
+    .features-section {
+      background: var(--secondary-color);
+      padding: 80px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .feature-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    .feature-item:hover {
+      transform: translateX(10px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .feature-item::before {
+      content: '✓';
+      background: var(--gradient-primary);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      font-weight: bold;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Advanced Comparison Section */
+    .comparison-section {
+      padding: 80px 0;
+      background: var(--secondary-color);
+    }
+
+    /* Phone Selection Interface */
+    .phone-selector {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .select-dropdown {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .select-dropdown:focus {
+      outline: none;
+      border-color: #ffd700;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .select-dropdown option {
+      background: var(--secondary-color);
+      color: var(--text-primary);
+      padding: 0.5rem;
+    }
+
+    /* Comparison Cards */
+    .comparison-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .comparison-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .phone-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .phone-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      display: block;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .phone-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .phone-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 0.5rem;
+    }
+
+    .overall-score {
+      display: inline-block;
+      background: var(--gradient-primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Category Sections */
+    .category-section {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .category-icon {
+      font-size: 1.5rem;
+      color: #ffd700;
+      margin-right: 0.75rem;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,215,0,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    /* Advanced Comparison Table */
+    .advanced-table {
+      background: transparent;
+      color: var(--text-primary);
+      border: none;
+      width: 100%;
+    }
+
+    .advanced-table th {
+      background: rgba(255,255,255,0.06);
+      border: none;
+      padding: 1rem;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 8px;
+      margin: 0 2px;
+      color: white !important;
+    }
+
+    .advanced-table td {
+      background: rgba(255,255,255,0.03);
+      border: none;
+      padding: 0.75rem 1rem;
+      text-align: center;
+      margin: 2px 0;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      color: white !important;
+    }
+
+    .advanced-table tr:hover td {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .spec-label {
+      font-weight: 600;
+      color: white !important;
+      text-align: left !important;
+      padding-left: 1rem !important;
+    }
+
+    /* Progress Bars for Scores */
+    .score-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0.25rem 0;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff6b6b, #ffa726, #66bb6a);
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+
+    .score-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 0.25rem;
+    }
+
+    /* Winner Indicators */
+    .winner-cell {
+      background: rgba(102, 187, 106, 0.15) !important;
+      border: 2px solid rgba(102, 187, 106, 0.3) !important;
+      position: relative;
+    }
+
+    .winner-cell::after {
+      content: '👑';
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-size: 0.8rem;
+    }
+
+    /* Responsive Design for Comparison */
+    @media (max-width: 768px) {
+      .phone-selector {
+        padding: 1rem;
+      }
+      
+      .comparison-card {
+        padding: 1rem;
+      }
+      
+      .advanced-table {
+        font-size: 0.85rem;
+      }
+      
+      .advanced-table th,
+      .advanced-table td {
+        padding: 0.5rem;
+      }
+    }
+
+    /* Export Buttons */
+    .export-controls {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .btn-export {
+      background: rgba(255,215,0,0.1);
+      border: 1px solid rgba(255,215,0,0.3);
+      color: #ffd700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      margin: 0 0.5rem;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn-export:hover {
+      background: rgba(255,215,0,0.2);
+      color: #ffd700;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255,215,0,0.2);
+    }
+
+    /* Loading Animation */
+    .comparison-loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top: 3px solid #ffd700;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--gradient-primary);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="contactPattern" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23contactPattern)"/></svg>');
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      transition: all 0.3s ease;
+      height: 100%;
+      color: var(--text-primary);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-header h3 {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      border-left: 3px solid #666;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+    }
+
+    .contact-item:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateX(5px);
+    }
+
+    .contact-item i {
+      font-size: 1.4rem;
+      color: #ffd700;
+      margin-right: 1rem;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .contact-item-content {
+      flex: 1;
+    }
+
+    .contact-item-content strong {
+      color: var(--text-primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item-content span {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .contact-item-content a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-item-content a:hover {
+      text-decoration: underline;
+    }
+
+    .map-container {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      height: 100%;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+    }
+
+    .map-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    }
+
+    .map-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .map-header h4 {
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 1.3rem;
+    }
+
+    .map-header p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 0;
+    }
+
+    .map-embed {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .map-embed:hover {
+      transform: scale(1.02);
+    }
+
+    .contact-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .contact-cta .btn {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.8rem 2.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    }
+
+    .contact-cta .btn:hover {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary-color);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Authentication Modals */
+    .auth-modal {
+      background: rgba(26, 26, 26, 0.95);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      color: var(--text-primary);
+    }
+    
+    .auth-modal .modal-header {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem 2rem 1.5rem;
+    }
+    
+    .auth-modal .modal-title {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    
+    .auth-modal .btn-close {
+      filter: invert(1);
+      opacity: 0.7;
+    }
+    
+    .auth-modal .modal-body {
+      padding: 1.5rem 2rem;
+    }
+    
+    .auth-modal .modal-footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1.5rem 2rem 2rem;
+    }
+    
+    .auth-input {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .auth-input:focus {
+      background: rgba(255,255,255,0.12);
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      color: var(--text-primary);
+    }
+    
+    .auth-input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .auth-modal .form-label {
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    
+    .auth-modal .form-text {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+    
+    .auth-modal .form-check-label {
+      color: var(--text-primary);
+    }
+    
+    .auth-modal .btn-outline-secondary {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.15);
+      color: var(--text-primary);
+    }
+    
+    .auth-modal .btn-outline-secondary:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.25);
+      color: var(--text-primary);
+    }
+    
+    .auth-modal .invalid-feedback {
+      display: block;
+      color: #ff6b6b;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+    
+    .auth-modal .is-invalid {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+    
+    .auth-modal .text-muted {
+      color: var(--text-secondary) !important;
+    }
+    
+    /* User Dropdown Styling */
+    .navbar-nav .dropdown-menu {
+      background: rgba(26, 26, 26, 0.95);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      margin-top: 0.5rem;
+    }
+    
+    .navbar-nav .dropdown-item {
+      color: var(--text-primary);
+      padding: 0.75rem 1.5rem;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      margin: 0.25rem 0.5rem;
+    }
+    
+    .navbar-nav .dropdown-item:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--text-primary);
+    }
+    
+    .navbar-nav .dropdown-divider {
+      border-color: rgba(255,255,255,0.1);
+      margin: 0.5rem 0;
+    }
+    
+    /* Authentication Button Styling */
+    #authButtons .btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    #authButtons .btn-outline-light {
+      border-color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.9);
+    }
+    
+    #authButtons .btn-outline-light:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.5);
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    #authButtons .btn-light {
+      background: rgba(255,255,255,0.9);
+      border-color: rgba(255,255,255,0.9);
+      color: var(--primary-color);
+    }
+    
+    #authButtons .btn-light:hover {
+      background: white;
+      border-color: white;
+      color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+    }
+    
+    /* Loading State */
+    .btn-loading {
+      position: relative;
+      color: transparent !important;
+    }
+    
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 1rem;
+      height: 1rem;
+      top: 50%;
+      left: 50%;
+      margin-left: -0.5rem;
+      margin-top: -0.5rem;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .brand-card .card-body {
+        padding: 1.5rem;
+      }
+      
+      .auth-modal .modal-header,
+      .auth-modal .modal-body,
+      .auth-modal .modal-footer {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+      
+      #authButtons .btn {
+        font-size: 0.875rem;
+        padding: 0.4rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <i class="bi bi-phone me-2"></i>CellInfo
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#brands">Brands</a></li>
+        <li class="nav-item"><a class="nav-link" href="#comparison">Comparison</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      
+      <!-- Authentication Buttons (Show when not logged in) -->
+      <div class="navbar-nav ms-auto" id="authButtons">
+        <button class="btn btn-outline-light me-2" id="loginBtn" data-bs-toggle="modal" data-bs-target="#loginModal">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </button>
+        <button class="btn btn-light" id="registerBtn" data-bs-toggle="modal" data-bs-target="#registerModal">
+          <i class="bi bi-person-plus me-1"></i>Register
+        </button>
+      </div>
+      
+      <!-- User Dropdown (Show when logged in) -->
+      <div class="navbar-nav ms-auto" id="userDropdown" style="display: none;">
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-2 fs-5"></i>
+            <span id="userDisplayName">User</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content auth-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Login to Your Account
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">
+              <i class="bi bi-envelope me-1"></i>Email Address
+            </label>
+            <input type="email" class="form-control auth-input" id="loginEmail" placeholder="Enter your email" required>
+            <div class="invalid-feedback" id="loginEmailError"></div>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">
+              <i class="bi bi-lock me-1"></i>Password
+            </label>
+            <div class="input-group">
+              <input type="password" class="form-control auth-input" id="loginPassword" placeholder="Enter your password" required>
+              <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback" id="loginPasswordError"></div>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">
+              Remember me
+            </label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer flex-column">
+        <button type="button" class="btn btn-primary w-100" id="loginSubmitBtn">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Login
+        </button>
+        <div class="text-center mt-3">
+          <span class="text-muted">Don't have an account? </span>
+          <a href="#" class="text-decoration-none" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal">
+            Sign up here
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content auth-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel">
+          <i class="bi bi-person-plus me-2"></i>Create Your Account
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="registerFirstName" class="form-label">
+                <i class="bi bi-person me-1"></i>First Name
+              </label>
+              <input type="text" class="form-control auth-input" id="registerFirstName" placeholder="Enter first name" required>
+              <div class="invalid-feedback" id="registerFirstNameError"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="registerLastName" class="form-label">
+                <i class="bi bi-person me-1"></i>Last Name
+              </label>
+              <input type="text" class="form-control auth-input" id="registerLastName" placeholder="Enter last name" required>
+              <div class="invalid-feedback" id="registerLastNameError"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">
+              <i class="bi bi-envelope me-1"></i>Email Address
+            </label>
+            <input type="email" class="form-control auth-input" id="registerEmail" placeholder="Enter your email" required>
+            <div class="invalid-feedback" id="registerEmailError"></div>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">
+              <i class="bi bi-lock me-1"></i>Password
+            </label>
+            <div class="input-group">
+              <input type="password" class="form-control auth-input" id="registerPassword" placeholder="Create a password" required>
+              <button class="btn btn-outline-secondary" type="button" id="toggleRegisterPassword">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback" id="registerPasswordError"></div>
+            <div class="form-text">Password must be at least 8 characters long</div>
+          </div>
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">
+              <i class="bi bi-lock me-1"></i>Confirm Password
+            </label>
+            <div class="input-group">
+              <input type="password" class="form-control auth-input" id="confirmPassword" placeholder="Confirm your password" required>
+              <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback" id="confirmPasswordError"></div>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+            <label class="form-check-label" for="agreeTerms">
+              I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+            </label>
+            <div class="invalid-feedback" id="agreeTermsError"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer flex-column">
+        <button type="button" class="btn btn-primary w-100" id="registerSubmitBtn">
+          <i class="bi bi-person-plus me-2"></i>Create Account
+        </button>
+        <div class="text-center mt-3">
+          <span class="text-muted">Already have an account? </span>
+          <a href="#" class="text-decoration-none" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Sign in here
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <h1 class="hero-title">Welcome to CellInfo</h1>
+          <p class="hero-subtitle">Your ultimate source for mobile phone features, comparisons, and comprehensive reviews. Explore the latest models from top brands with detailed specifications and expert insights.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner" id="heroSliderContainer">
+            <!-- Dynamic content will be loaded here -->
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Brands Section -->
+<section id="brands" class="py-5" style="background: var(--secondary-color); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+  <div class="container">
+    <h2 class="section-title">Explore Mobile Brands</h2>
+    <div class="row g-4" id="brandsContainer">
+      <!-- Dynamic content will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Nokia Section -->
+<section id="nokia" class="brand-section nokia-section">
+  <div class="container">
+    <h2 class="section-title text-white">Nokia Collection</h2>
+    <div class="row g-4" id="nokiaContainer">
+      <!-- Dynamic content will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Samsung Section -->
+<section id="samsung" class="brand-section samsung-section">
+  <div class="container">
+    <h2 class="section-title text-white mb-5">Samsung Galaxy Collection</h2>
+    <div class="row g-4" id="samsungContainer">
+      <!-- Dynamic content will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Apple Section -->
+<section id="apple" class="brand-section apple-section">
+  <div class="container">
+    <h2 class="section-title text-white mb-5">iPhone Collection</h2>
+    <div class="row align-items-center mb-5" id="appleFeaturedContainer">
+      <!-- Dynamic featured iPhone content will be loaded here -->
+    </div>
+    <div class="row g-4" id="appleModelsContainer">
+      <!-- Dynamic iPhone models content will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+  <div class="container">
+    <h2 class="section-title">Key Mobile Features</h2>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="feature-item">High-resolution displays for vivid viewing experiences</div>
+        <div class="feature-item">Advanced camera systems for stunning photography</div>
+        <div class="feature-item">Long-lasting batteries for all-day productivity</div>
+      </div>
+      <div class="col-lg-6">
+        <div class="feature-item">Powerful processors for smooth performance</div>
+        <div class="feature-item">5G connectivity for lightning-fast internet</div>
+        <div class="feature-item">Secure biometric authentication systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enhanced Comparison Section -->
+<section id="comparison" class="comparison-section">
+  <div class="container">
+    <h2 class="section-title">Advanced Phone Comparison</h2>
+    <p class="text-center text-white-50 mb-5">Compare phones across multiple categories with detailed specifications and visual scoring</p>
+    
+    <!-- Phone Selection Interface -->
+    <div class="phone-selector">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h5 class="text-white mb-3">
+            <i class="bi bi-phone me-2"></i>Select First Phone
+          </h5>
+          <select class="select-dropdown" id="phone1Select">
+            <option value="">Choose a phone...</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <h5 class="text-white mb-3">
+            <i class="bi bi-phone me-2"></i>Select Second Phone
+          </h5>
+          <select class="select-dropdown" id="phone2Select">
+            <option value="">Choose a phone...</option>
+          </select>
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        <button class="btn btn-primary" id="compareBtn" disabled>
+          <i class="bi bi-arrow-left-right me-2"></i>Compare Phones
+        </button>
+        <button class="btn btn-outline-light ms-2" id="clearBtn">
+          <i class="bi bi-arrow-clockwise me-2"></i>Clear Selection
+        </button>
+      </div>
+    </div>
+
+    <!-- Comparison Results -->
+    <div id="comparisonResults" style="display: none;">
+      <!-- Phone Overview Cards -->
+      <div class="row g-4 mb-4" id="phoneOverview">
+        <!-- Dynamic phone cards will be inserted here -->
+      </div>
+
+      <!-- Category Comparisons -->
+      <div id="categoryComparisons">
+        <!-- Dynamic category sections will be inserted here -->
+      </div>
+
+      <!-- Export Controls -->
+      <div class="export-controls">
+        <button class="btn btn-export" id="exportPdfBtn">
+          <i class="bi bi-file-pdf me-2"></i>Export as PDF
+        </button>
+        <button class="btn btn-export" id="shareBtn">
+          <i class="bi bi-share me-2"></i>Share Comparison
+        </button>
+        <button class="btn btn-export" id="saveBtn">
+          <i class="bi bi-bookmark me-2"></i>Save Comparison
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="comparisonLoading" class="comparison-loading" style="display: none;">
+      <div class="loading-spinner"></div>
+      <p>Preparing your comparison...</p>
+    </div>
+
+    <!-- Default/Sample Comparisons -->
+    <div id="defaultComparisons">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="category-section">
+            <div class="category-header">
+              <div class="category-icon">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <h3 class="category-title">Popular Comparisons</h3>
+            </div>
+            <div class="comparison-quick-links">
+              <button class="btn btn-outline-light btn-sm mb-2 me-2" onclick="quickCompare('iphone_15_pro', 'galaxy_s23')">
+                iPhone 15 Pro vs Galaxy S23
+              </button>
+              <button class="btn btn-outline-light btn-sm mb-2 me-2" onclick="quickCompare('nokia_xr21', 'galaxy_s23')">
+                Nokia XR21 vs Galaxy S23
+              </button>
+              <button class="btn btn-outline-light btn-sm mb-2 me-2" onclick="quickCompare('iphone_15', 'iphone_15_pro')">
+                iPhone 15 vs iPhone 15 Pro
+              </button>
+              <button class="btn btn-outline-light btn-sm mb-2 me-2" onclick="quickCompare('nokia_xr21', 'nokia_g60')">
+                Nokia XR21 vs Nokia G60
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="category-section">
+            <div class="category-header">
+              <div class="category-icon">
+                <i class="bi bi-info-circle"></i>
+              </div>
+              <h3 class="category-title">How to Compare</h3>
+            </div>
+            <ul class="list-unstyled text-white-50">
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Select two phones using the dropdowns above</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>View detailed comparisons across 6 categories</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>See visual scores and winner indicators</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Export or share your comparisons</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="container contact-content">
+    <div class="text-center mb-5">
+      <h2 class="section-title text-white">Get In Touch</h2>
+      <p class="lead text-white-50 mb-0">Ready to explore the world of mobile technology? We're here to help!</p>
+    </div>
+    
+    <div class="row g-5">
+      <!-- Contact Information -->
+      <div class="col-lg-6">
+        <div class="contact-card">
+          <div class="contact-header">
+            <h3>Contact Information</h3>
+            <p>Reach out to us through any of these channels</p>
+          </div>
+          
+          <div class="contact-item">
+            <i class="bi bi-building"></i>
+            <div class="contact-item-content">
+              <strong>Company</strong>
+              <span>ACME Co. - Mobile Technology Solutions</span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div class="contact-item-content">
+              <strong>Address</strong>
+              <span>A-65, ACME Co., Street no 12, New York, NY 10001</span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <div class="contact-item-content">
+              <strong>Phone</strong>
+              <span>+1 (001) 282-7230 ext. 2466, 2469</span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <div class="contact-item-content">
+              <strong>Email</strong>
+              <span><a href="mailto:webmaster@cellinfo.com">webmaster@cellinfo.com</a></span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="bi bi-clock-fill"></i>
+            <div class="contact-item-content">
+              <strong>Business Hours</strong>
+              <span>Monday - Friday: 9:00 AM - 6:00 PM EST</span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="bi bi-headset"></i>
+            <div class="contact-item-content">
+              <strong>Support</strong>
+              <span>24/7 Customer Support Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Google Maps -->
+      <div class="col-lg-6">
+        <div class="map-container">
+          <div class="map-header">
+            <h4>Find Us Here</h4>
+            <p>Visit our office in the heart of New York City</p>
+          </div>
+          <div class="map-embed">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.91476818218!2d-74.11976314856287!3d40.69740344296443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1703765234567!5m2!1sen!2s"
+              width="100%" 
+              height="350" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="text-center mt-3">
+            <a href="https://maps.google.com/?q=New+York,+NY" target="_blank" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-geo-alt me-2"></i>Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="contact-cta">
+      <a href="mailto:webmaster@cellinfo.com" class="btn btn-lg me-3">
+        <i class="bi bi-envelope-fill me-2"></i>Send us an Email
+      </a>
+      <a href="tel:+10012827230" class="btn btn-outline-light btn-lg">
+        <i class="bi bi-telephone-fill me-2"></i>Call Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2025 CellInfo. All Rights Reserved. | Designed with ❤️ for mobile enthusiasts</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Global variable to store data
+  let phoneData = {
+    "heroSlider": [
+      {
+        "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&h=600&fit=crop&crop=center",
+        "alt": "Nokia XR21",
+        "title": "Nokia XR21"
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&h=600&fit=crop&crop=center",
+        "alt": "Galaxy Z Flip 5",
+        "title": "Galaxy Z Flip 5"
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=800&h=600&fit=crop&crop=center",
+        "alt": "iPhone 15 Plus",
+        "title": "iPhone 15 Plus"
+      }
+    ],
+    "brands": [
+      {
+        "name": "Nokia",
+        "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=250&fit=crop&crop=center",
+        "description": "Discover durable and reliable Nokia smartphones with cutting-edge technology and exceptional build quality.",
+        "link": "#nokia"
+      },
+      {
+        "name": "Samsung",
+        "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=250&fit=crop&crop=center",
+        "description": "Innovative features and stunning displays from Samsung with industry-leading camera technology.",
+        "link": "#samsung"
+      },
+      {
+        "name": "Apple",
+        "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=300&h=250&fit=crop&crop=center",
+        "description": "Seamless integration and premium performance with Apple iPhones and their ecosystem.",
+        "link": "#apple"
+      }
+    ],
+    "comparisons": {
+      "categories": [
+        {
+          "id": "performance",
+          "name": "Performance",
+          "icon": "bi-cpu",
+          "fields": ["processor", "ram", "storage", "antutu_score", "gpu"]
+        },
+        {
+          "id": "display",
+          "name": "Display",
+          "icon": "bi-display",
+          "fields": ["screen_size", "resolution", "refresh_rate", "brightness", "display_type"]
+        },
+        {
+          "id": "camera",
+          "name": "Camera",
+          "icon": "bi-camera",
+          "fields": ["main_camera", "ultra_wide", "telephoto", "front_camera", "video_recording"]
+        },
+        {
+          "id": "battery",
+          "name": "Battery & Charging",
+          "icon": "bi-battery-charging",
+          "fields": ["battery_capacity", "charging_speed", "wireless_charging", "battery_life"]
+        },
+        {
+          "id": "design",
+          "name": "Design & Build",
+          "icon": "bi-phone",
+          "fields": ["weight", "thickness", "build_material", "water_resistance", "colors"]
+        },
+        {
+          "id": "connectivity",
+          "name": "Connectivity",
+          "icon": "bi-wifi",
+          "fields": ["network", "wifi", "bluetooth", "nfc", "usb"]
+        }
+      ],
+      "allPhones": {
+        "nokia_xr21": {
+          "brand": "Nokia",
+          "name": "Nokia XR21",
+          "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&crop=center",
+          "price": 499,
+          "launch_date": "2023-05",
+          "overall_score": 78,
+          "specs": {
+            "processor": "Snapdragon 695 5G",
+            "ram": "6GB",
+            "storage": "128GB",
+            "antutu_score": 385000,
+            "gpu": "Adreno 619",
+            "screen_size": "6.67\"",
+            "resolution": "2400x1080",
+            "refresh_rate": "120Hz",
+            "brightness": "550 nits",
+            "display_type": "IPS LCD",
+            "main_camera": "64MP",
+            "ultra_wide": "8MP",
+            "telephoto": "None",
+            "front_camera": "16MP",
+            "video_recording": "4K@30fps",
+            "battery_capacity": "4630mAh",
+            "charging_speed": "33W",
+            "wireless_charging": "15W",
+            "battery_life": "24 hours",
+            "weight": "231g",
+            "thickness": "10.4mm",
+            "build_material": "Aluminum frame, plastic back",
+            "water_resistance": "IP68",
+            "colors": ["Black", "Blue"],
+            "network": "5G, 4G LTE",
+            "wifi": "Wi-Fi 6",
+            "bluetooth": "5.1",
+            "nfc": "Yes",
+            "usb": "USB-C"
+          }
+        },
+        "nokia_g60": {
+          "brand": "Nokia",
+          "name": "Nokia G60 5G",
+          "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300&h=200&fit=crop&crop=center",
+          "price": 299,
+          "launch_date": "2022-09",
+          "overall_score": 72,
+          "specs": {
+            "processor": "Snapdragon 695 5G",
+            "ram": "4GB",
+            "storage": "64GB",
+            "antutu_score": 380000,
+            "gpu": "Adreno 619",
+            "screen_size": "6.58\"",
+            "resolution": "2408x1080",
+            "refresh_rate": "120Hz",
+            "brightness": "450 nits",
+            "display_type": "IPS LCD",
+            "main_camera": "50MP",
+            "ultra_wide": "5MP",
+            "telephoto": "2MP depth",
+            "front_camera": "8MP",
+            "video_recording": "1080p@30fps",
+            "battery_capacity": "4500mAh",
+            "charging_speed": "20W",
+            "wireless_charging": "No",
+            "battery_life": "22 hours",
+            "weight": "190g",
+            "thickness": "8.6mm",
+            "build_material": "Plastic",
+            "water_resistance": "IP54",
+            "colors": ["Black", "Ice Blue", "Pure White"],
+            "network": "5G, 4G LTE",
+            "wifi": "Wi-Fi 5",
+            "bluetooth": "5.1",
+            "nfc": "Yes",
+            "usb": "USB-C"
+          }
+        },
+        "galaxy_s23": {
+          "brand": "Samsung",
+          "name": "Samsung Galaxy S23",
+          "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=180&fit=crop&crop=center",
+          "price": 799,
+          "launch_date": "2023-02",
+          "overall_score": 92,
+          "specs": {
+            "processor": "Snapdragon 8 Gen 2",
+            "ram": "8GB",
+            "storage": "128GB",
+            "antutu_score": 1200000,
+            "gpu": "Adreno 740",
+            "screen_size": "6.1\"",
+            "resolution": "2340x1080",
+            "refresh_rate": "120Hz",
+            "brightness": "1750 nits",
+            "display_type": "Dynamic AMOLED 2X",
+            "main_camera": "50MP",
+            "ultra_wide": "12MP",
+            "telephoto": "10MP 3x zoom",
+            "front_camera": "12MP",
+            "video_recording": "8K@24fps",
+            "battery_capacity": "3900mAh",
+            "charging_speed": "25W",
+            "wireless_charging": "15W",
+            "battery_life": "20 hours",
+            "weight": "168g",
+            "thickness": "7.6mm",
+            "build_material": "Aluminum frame, Gorilla Glass Victus 2",
+            "water_resistance": "IP68",
+            "colors": ["Phantom Black", "Cream", "Green", "Lavender"],
+            "network": "5G, 4G LTE",
+            "wifi": "Wi-Fi 6E",
+            "bluetooth": "5.3",
+            "nfc": "Yes",
+            "usb": "USB-C 3.2"
+          }
+        },
+        "iphone_15_pro": {
+          "brand": "Apple",
+          "name": "iPhone 15 Pro",
+          "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&h=220&fit=crop&crop=center",
+          "price": 999,
+          "launch_date": "2023-09",
+          "overall_score": 95,
+          "specs": {
+            "processor": "A17 Pro",
+            "ram": "8GB",
+            "storage": "128GB",
+            "antutu_score": 1500000,
+            "gpu": "6-core GPU",
+            "screen_size": "6.1\"",
+            "resolution": "2556x1179",
+            "refresh_rate": "120Hz ProMotion",
+            "brightness": "2000 nits",
+            "display_type": "Super Retina XDR OLED",
+            "main_camera": "48MP",
+            "ultra_wide": "12MP",
+            "telephoto": "12MP 3x zoom",
+            "front_camera": "12MP TrueDepth",
+            "video_recording": "4K ProRes",
+            "battery_capacity": "3274mAh",
+            "charging_speed": "20W",
+            "wireless_charging": "15W MagSafe",
+            "battery_life": "23 hours",
+            "weight": "187g",
+            "thickness": "8.25mm",
+            "build_material": "Titanium frame, Ceramic Shield",
+            "water_resistance": "IP68",
+            "colors": ["Natural Titanium", "Blue Titanium", "White Titanium", "Black Titanium"],
+            "network": "5G, 4G LTE",
+            "wifi": "Wi-Fi 6E",
+            "bluetooth": "5.3",
+            "nfc": "Yes",
+            "usb": "USB-C 3.0"
+          }
+        },
+        "iphone_15": {
+          "brand": "Apple",
+          "name": "iPhone 15",
+          "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=220&fit=crop&crop=center",
+          "price": 799,
+          "launch_date": "2023-09",
+          "overall_score": 88,
+          "specs": {
+            "processor": "A16 Bionic",
+            "ram": "6GB",
+            "storage": "128GB",
+            "antutu_score": 1350000,
+            "gpu": "5-core GPU",
+            "screen_size": "6.1\"",
+            "resolution": "2556x1179",
+            "refresh_rate": "60Hz",
+            "brightness": "2000 nits",
+            "display_type": "Super Retina XDR OLED",
+            "main_camera": "48MP",
+            "ultra_wide": "12MP",
+            "telephoto": "None",
+            "front_camera": "12MP TrueDepth",
+            "video_recording": "4K@60fps",
+            "battery_capacity": "3349mAh",
+            "charging_speed": "20W",
+            "wireless_charging": "15W MagSafe",
+            "battery_life": "20 hours",
+            "weight": "171g",
+            "thickness": "7.80mm",
+            "build_material": "Aluminum frame, Ceramic Shield",
+            "water_resistance": "IP68",
+            "colors": ["Blue", "Pink", "Yellow", "Green", "Black"],
+            "network": "5G, 4G LTE",
+            "wifi": "Wi-Fi 6",
+            "bluetooth": "5.3",
+            "nfc": "Yes",
+            "usb": "USB-C 2.0"
+          }
+        }
+      }
+    },
+    "nokia": [
+      {
+        "name": "Nokia XR21",
+        "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&crop=center",
+        "specs": {
+          "display": "6.67\" 120Hz",
+          "camera": "64MP",
+          "battery": "4630mAh"
+        }
+      },
+      {
+        "name": "Nokia G60 5G",
+        "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300&h=200&fit=crop&crop=center",
+        "specs": {
+          "display": "6.58\" 120Hz",
+          "camera": "50MP",
+          "battery": "4500mAh"
+        }
+      },
+      {
+        "name": "Nokia 2780 Flip",
+        "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=200&fit=crop&crop=center",
+        "specs": {
+          "display": "2.7\"",
+          "camera": "5MP",
+          "battery": "1450mAh"
+        }
+      },
+      {
+        "name": "Nokia 8110 4G",
+        "image": "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=300&h=200&fit=crop&crop=center",
+        "specs": {
+          "display": "2.4\"",
+          "camera": "2MP",
+          "battery": "1500mAh"
+        }
+      },
+      {
+        "name": "Nokia G42 5G",
+        "image": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=300&h=200&fit=crop&crop=center",
+        "specs": {
+          "display": "6.56\" 90Hz",
+          "camera": "50MP",
+          "battery": "5000mAh"
+        }
+      }
+    ],
+    "samsung": [
+      {
+        "name": "Galaxy Z Flip 5",
+        "image": "https://images.unsplash.com/photo-1601593346740-925612772716?w=400&h=300&fit=crop&crop=center",
+        "featured": true,
+        "badge": "Foldable",
+        "specs": {
+          "display": "6.7\" AMOLED",
+          "camera": "50MP + 12MP",
+          "battery": "3700mAh"
+        },
+        "cardType": "large"
+      },
+      {
+        "name": "Galaxy S23",
+        "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=180&fit=crop&crop=center",
+        "specs": {
+          "display": "6.2\" Dynamic AMOLED",
+          "camera": "50MP Triple",
+          "battery": "3900mAh"
+        },
+        "cardType": "small"
+      },
+      {
+        "name": "Galaxy S23 Plus",
+        "image": "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=300&h=180&fit=crop&crop=center",
+        "specs": {
+          "display": "6.6\" Dynamic AMOLED",
+          "camera": "50MP Triple",
+          "battery": "4700mAh"
+        },
+        "cardType": "small"
+      },
+      {
+        "name": "Galaxy S23 Ultra",
+        "image": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=300&h=180&fit=crop&crop=center",
+        "specs": {
+          "display": "6.8\" Dynamic AMOLED",
+          "camera": "200MP Quad",
+          "battery": "5000mAh"
+        },
+        "cardType": "small"
+      },
+      {
+        "name": "Galaxy Z Fold5",
+        "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=180&fit=crop&crop=center",
+        "specs": {
+          "display": "7.6\" Foldable",
+          "camera": "50MP Triple",
+          "battery": "4400mAh"
+        },
+        "cardType": "small"
+      }
+    ],
+    "apple": {
+      "featured": {
+        "name": "iPhone 15 Pro Max",
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=500&fit=crop&crop=center",
+        "badge": "Pro Max",
+        "description": "The ultimate iPhone experience with titanium design, advanced camera system, and A17 Pro chip.",
+        "features": [
+          {
+            "icon": "bi-cpu",
+            "title": "A17 Pro Chip",
+            "subtitle": "3nm Technology"
+          },
+          {
+            "icon": "bi-camera",
+            "title": "Pro Camera",
+            "subtitle": "48MP Main + 12MP Ultra Wide + 12MP Telephoto"
+          },
+          {
+            "icon": "bi-display",
+            "title": "Super Retina XDR",
+            "subtitle": "6.7\" ProMotion Display"
+          },
+          {
+            "icon": "bi-battery-charging",
+            "title": "All-Day Battery",
+            "subtitle": "Up to 29 hours video"
+          }
+        ]
+      },
+      "models": [
+        {
+          "name": "iPhone 15 Pro",
+          "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&h=220&fit=crop&crop=center",
+          "badge": "Pro",
+          "specs": {
+            "display": "6.1\" Super Retina XDR",
+            "chip": "A17 Pro",
+            "camera": "48MP Pro System"
+          }
+        },
+        {
+          "name": "iPhone 15 Plus",
+          "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=300&h=220&fit=crop&crop=center",
+          "specs": {
+            "display": "6.7\" Super Retina XDR",
+            "chip": "A16 Bionic",
+            "camera": "48MP Main + 12MP Ultra Wide"
+          }
+        },
+        {
+          "name": "iPhone 15",
+          "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=220&fit=crop&crop=center",
+          "specs": {
+            "display": "6.1\" Super Retina XDR",
+            "chip": "A16 Bionic",
+            "camera": "48MP Main + 12MP Ultra Wide"
+          }
+        },
+        {
+          "name": "iPhone 14",
+          "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=220&fit=crop&crop=center",
+          "specs": {
+            "display": "6.1\" Super Retina XDR",
+            "chip": "A15 Bionic",
+            "camera": "12MP Dual System"
+          }
+        }
+      ]
+    },
+    "contact": {
+      "company": "Aptech Computer Education",
+      "address": "Plot 5-C, Shahrah-e-Faisal, Karachi, Sindh, Pakistan",
+      "phone": "+92 21 34311747",
+      "alternatePhone": "+92 21 34524571",
+      "email": "info@aptech.pk",
+      "website": "https://www.aptech.pk",
+      "businessHours": "Monday - Saturday: 9:00 AM - 6:00 PM PKT",
+      "support": "Student Support & Career Guidance Available",
+      "description": "Leading Computer Education Institute in Karachi",
+      "socialMedia": {
+        "facebook": "https://www.facebook.com/AptechPakistan",
+        "twitter": "https://twitter.com/AptechPakistan",
+        "linkedin": "https://www.linkedin.com/company/aptech-pakistan"
+      }
+    },
+    "maps": {
+      "title": "Aptech Computer Education - Karachi",
+      "description": "Visit our main campus located at Shahrah-e-Faisal, Karachi",
+      "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.4836394147996!2d67.0707613!3d24.8741154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e06651d4bbf%3A0x9cf92f44555a0c23!2sAptech%20Computer%20Education%20-%20Shahrah-e-Faisal!5e0!3m2!1sen!2s!4v1703765234567!5m2!1sen!2s",
+      "directionsUrl": "https://maps.google.com/?q=Aptech+Computer+Education+Shahrah+e+Faisal+Karachi",
+      "coordinates": {
+        "latitude": 24.8741154,
+        "longitude": 67.0707613
+      },
+      "address": "Plot 5-C, Shahrah-e-Faisal, Karachi, Sindh, Pakistan",
+      "landmark": "Near Metropole Hotel, Shahrah-e-Faisal"
+    }
+  };
+
+  // Load JSON data and initialize all sections
+  function loadData() {
+    console.log('Starting to load data...');
+    console.log('Data loaded successfully:', phoneData);
+    
+    // Load all sections
+    loadHeroSlider();
+    loadBrands();
+    loadNokia();
+    loadSamsung();
+    loadApple();
+    loadContact();
+    loadMaps();
+    
+    // Initialize comparison functionality after data is loaded
+    setTimeout(() => {
+      initializeComparison();
+    }, 100);
+  }
+
+  // Load hero slider
+  function loadHeroSlider() {
+    console.log('Loading hero slider...');
+    const container = document.getElementById('heroSliderContainer');
+    if (!container) {
+      console.error('Hero slider container not found');
+      return;
+    }
+    if (!phoneData.heroSlider) {
+      console.error('Hero slider data not found');
+      return;
+    }
+
+    container.innerHTML = '';
+    phoneData.heroSlider.forEach((slide, index) => {
+      const activeClass = index === 0 ? 'active' : '';
+      container.innerHTML += `
+        <div class="carousel-item ${activeClass}">
+          <img src="${slide.image}" class="d-block" alt="${slide.alt}">
+        </div>
+      `;
+    });
+    console.log('Hero slider loaded with', phoneData.heroSlider.length, 'slides');
+  }
+
+  // Load brands section
+  function loadBrands() {
+    const container = document.getElementById('brandsContainer');
+    if (!container || !phoneData.brands) return;
+
+    container.innerHTML = '';
+    phoneData.brands.forEach(brand => {
+      container.innerHTML += `
+        <div class="col-lg-4 col-md-6">
+          <div class="card brand-card">
+            <img src="${brand.image}" class="card-img-top" alt="${brand.name}">
+            <div class="card-body text-center" style="color: var(--text-primary);">
+              <h5 class="card-title">${brand.name}</h5>
+              <p class="card-text">${brand.description}</p>
+              <a href="${brand.link}" class="btn btn-primary">Explore ${brand.name}</a>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // Load Nokia section
+  function loadNokia() {
+    const container = document.getElementById('nokiaContainer');
+    if (!container || !phoneData.nokia) return;
+
+    container.innerHTML = '';
+    phoneData.nokia.forEach(phone => {
+      container.innerHTML += `
+        <div class="col-lg-4 col-md-6">
+          <div class="card phone-card">
+            <img src="${phone.image}" class="card-img-top" alt="${phone.name}" style="height: 200px;">
+            <div class="card-body">
+              <h5 class="card-title">${phone.name}</h5>
+              <p class="card-text">
+                Display: ${phone.specs.display}<br>
+                Camera: ${phone.specs.camera}<br>
+                Battery: ${phone.specs.battery}
+              </p>
+              <a href="#" class="btn btn-light" download><i class="bi bi-download me-2"></i>Download Details</a>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // Load Samsung section
+  function loadSamsung() {
+    const container = document.getElementById('samsungContainer');
+    if (!container || !phoneData.samsung) return;
+
+    container.innerHTML = '';
+    
+    // Find featured phone and other phones
+    const featuredPhone = phoneData.samsung.find(phone => phone.featured);
+    const otherPhones = phoneData.samsung.filter(phone => phone.cardType === 'small');
+
+    if (featuredPhone) {
+      // Add featured phone (large card)
+      container.innerHTML += `
+        <div class="col-lg-6">
+          <div class="card phone-card featured-phone" style="background: rgba(255,255,255,0.15); transform: scale(1.02);">
+            <div class="position-relative">
+              <img src="${featuredPhone.image}" class="card-img-top" alt="${featuredPhone.name}" style="height: 300px;">
+              <div class="position-absolute top-0 end-0 m-3">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                  <i class="bi bi-star-fill me-1"></i>Featured
+                </span>
+              </div>
+            </div>
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h4 class="card-title mb-0">${featuredPhone.name}</h4>
+                <span class="badge bg-light text-dark px-3 py-1 rounded-pill">${featuredPhone.badge}</span>
+              </div>
+              <div class="row g-3 mb-4">
+                <div class="col-4 text-center">
+                  <div class="feature-stat">
+                    <i class="bi bi-display text-warning fs-4 mb-2 d-block"></i>
+                    <small class="text-white-50">Display</small>
+                    <div class="fw-bold">${featuredPhone.specs.display}</div>
+                  </div>
+                </div>
+                <div class="col-4 text-center">
+                  <div class="feature-stat">
+                    <i class="bi bi-camera text-warning fs-4 mb-2 d-block"></i>
+                    <small class="text-white-50">Camera</small>
+                    <div class="fw-bold">${featuredPhone.specs.camera}</div>
+                  </div>
+                </div>
+                <div class="col-4 text-center">
+                  <div class="feature-stat">
+                    <i class="bi bi-battery text-warning fs-4 mb-2 d-block"></i>
+                    <small class="text-white-50">Battery</small>
+                    <div class="fw-bold">${featuredPhone.specs.battery}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="#" class="btn btn-light flex-fill" download>
+                  <i class="bi bi-download me-2"></i>Download Specs
+                </a>
+                <a href="#" class="btn btn-outline-light">
+                  <i class="bi bi-eye"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Add other phones (small cards)
+    if (otherPhones.length > 0) {
+      container.innerHTML += `
+        <div class="col-lg-6">
+          <div class="row g-3">
+      `;
+      
+      otherPhones.forEach(phone => {
+        container.innerHTML += `
+          <div class="col-md-6">
+            <div class="card phone-card h-100">
+              <img src="${phone.image}" class="card-img-top" alt="${phone.name}" style="height: 180px;">
+              <div class="card-body p-3">
+                <h6 class="card-title">${phone.name}</h6>
+                <div class="small mb-3">
+                  <div class="d-flex justify-content-between">
+                    <span class="text-white-50">Display:</span>
+                    <span>${phone.specs.display}</span>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="text-white-50">Camera:</span>
+                    <span>${phone.specs.camera}</span>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="text-white-50">Battery:</span>
+                    <span>${phone.specs.battery}</span>
+                  </div>
+                </div>
+                <a href="#" class="btn btn-light btn-sm w-100" download>
+                  <i class="bi bi-download me-1"></i>Details
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML += `
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // Load Apple section
+  function loadApple() {
+    const featuredContainer = document.getElementById('appleFeaturedContainer');
+    const modelsContainer = document.getElementById('appleModelsContainer');
+    
+    if (!featuredContainer || !modelsContainer || !phoneData.apple) return;
+
+    // Load featured iPhone
+    const featured = phoneData.apple.featured;
+    if (featured) {
+      featuredContainer.innerHTML = `
+        <div class="col-lg-6">
+          <div class="premium-showcase">
+            <div class="position-relative">
+              <img src="${featured.image}" class="img-fluid" alt="${featured.name}" style="max-height: 500px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));">
+              <div class="position-absolute top-0 start-0 m-4">
+                <span class="badge bg-gradient text-dark px-4 py-2 rounded-pill fw-bold" style="background: linear-gradient(45deg, #ffd700, #ffed4e);">
+                  <i class="bi bi-award-fill me-2"></i>${featured.badge}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="premium-content">
+            <h3 class="display-6 fw-bold mb-4">${featured.name}</h3>
+            <p class="lead mb-4 text-white-50">${featured.description}</p>
+            <div class="row g-4 mb-4">
+              ${featured.features.map(feature => `
+                <div class="col-6">
+                  <div class="premium-feature text-center p-3 rounded-3" style="background: rgba(255,255,255,0.1);">
+                    <i class="bi ${feature.icon} text-warning fs-2 mb-2 d-block"></i>
+                    <h6 class="mb-1">${feature.title}</h6>
+                    <small class="text-white-50">${feature.subtitle}</small>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="d-flex gap-3">
+              <a href="#" class="btn btn-light btn-lg px-4" download>
+                <i class="bi bi-download me-2"></i>Download Specs
+              </a>
+              <a href="#" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-play-circle me-2"></i>Watch Video
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Load iPhone models
+    modelsContainer.innerHTML = '';
+    if (phoneData.apple.models) {
+      phoneData.apple.models.forEach(phone => {
+        const badgeHtml = phone.badge ? `
+          <div class="apple-badge position-absolute top-0 end-0 m-3">
+            <span class="badge bg-light text-dark px-2 py-1 rounded-pill small">${phone.badge}</span>
+          </div>
+        ` : '';
+        
+        modelsContainer.innerHTML += `
+          <div class="col-lg-3 col-md-6">
+            <div class="card phone-card apple-card h-100">
+              <div class="position-relative">
+                <img src="${phone.image}" class="card-img-top" alt="${phone.name}" style="height: 220px;">
+                ${badgeHtml}
+              </div>
+              <div class="card-body p-4">
+                <h6 class="card-title fw-bold mb-3">${phone.name}</h6>
+                <div class="apple-specs mb-4">
+                  <div class="spec-item d-flex justify-content-between mb-2">
+                    <span class="text-white-50 small">Display</span>
+                    <span class="small fw-medium">${phone.specs.display}</span>
+                  </div>
+                  <div class="spec-item d-flex justify-content-between mb-2">
+                    <span class="text-white-50 small">Chip</span>
+                    <span class="small fw-medium">${phone.specs.chip}</span>
+                  </div>
+                  <div class="spec-item d-flex justify-content-between mb-2">
+                    <span class="text-white-50 small">Camera</span>
+                    <span class="small fw-medium">${phone.specs.camera}</span>
+                  </div>
+                </div>
+                <a href="#" class="btn btn-light w-100" download>
+                  <i class="bi bi-download me-2"></i>Get Details
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+  }
+
+  // Load Contact section
+  function loadContact() {
+    console.log('Loading contact information...');
+    if (!phoneData.contact) {
+      console.error('Contact data not found');
+      return;
+    }
+    
+    const contact = phoneData.contact;
+    
+    // Update contact information dynamically
+    const contactItems = [
+      {
+        icon: 'bi-building',
+        title: 'Company',
+        content: contact.company
+      },
+      {
+        icon: 'bi-geo-alt-fill',
+        title: 'Address',
+        content: contact.address
+      },
+      {
+        icon: 'bi-telephone-fill',
+        title: 'Phone',
+        content: `${contact.phone} / ${contact.alternatePhone}`
+      },
+      {
+        icon: 'bi-envelope-fill',
+        title: 'Email',
+        content: `<a href="mailto:${contact.email}">${contact.email}</a>`
+      },
+      {
+        icon: 'bi-clock-fill',
+        title: 'Business Hours',
+        content: contact.businessHours
+      },
+      {
+        icon: 'bi-headset',
+        title: 'Support',
+        content: contact.support
+      }
+    ];
+    
+    // Find the contact card container
+    const contactCard = document.querySelector('#contact .contact-card');
+    if (contactCard) {
+      // Update the contact header
+      const contactHeader = contactCard.querySelector('.contact-header');
+      if (contactHeader) {
+        contactHeader.innerHTML = `
+          <h3>Contact Information</h3>
+          <p>${contact.description}</p>
+        `;
+      }
+      
+      // Remove existing contact items and add new ones
+      const existingItems = contactCard.querySelectorAll('.contact-item');
+      existingItems.forEach(item => item.remove());
+      
+      // Add new contact items
+      contactItems.forEach(item => {
+        const contactItemHTML = `
+          <div class="contact-item">
+            <i class="bi ${item.icon}"></i>
+            <div class="contact-item-content">
+              <strong>${item.title}</strong>
+              <span>${item.content}</span>
+            </div>
+          </div>
+        `;
+        contactCard.insertAdjacentHTML('beforeend', contactItemHTML);
+      });
+    }
+    
+    // Update email links in the contact CTA section
+    const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
+    emailLinks.forEach(link => {
+      link.href = `mailto:${contact.email}`;
+    });
+    
+    // Update phone links in the contact CTA section
+    const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+    phoneLinks.forEach(link => {
+      link.href = `tel:${contact.phone}`;
+    });
+    
+    console.log('Contact information loaded successfully');
+    console.log('Loaded contact data:', contact);
+  }
+  
+  // Load Maps section
+  function loadMaps() {
+    console.log('Loading maps information...');
+    if (!phoneData.maps) {
+      console.error('Maps data not found');
+      return;
+    }
+    
+    const maps = phoneData.maps;
+    
+    // Find the map container
+    const mapContainer = document.querySelector('#contact .map-container');
+    if (mapContainer) {
+      // Update map header
+      const mapHeader = mapContainer.querySelector('.map-header');
+      if (mapHeader) {
+        mapHeader.innerHTML = `
+          <h4>${maps.title}</h4>
+          <p>${maps.description}</p>
+        `;
+      }
+      
+      // Update map embed
+      const mapEmbed = mapContainer.querySelector('.map-embed iframe');
+      if (mapEmbed) {
+        mapEmbed.src = maps.embedUrl;
+      }
+      
+      // Update directions link
+      const directionsLink = mapContainer.querySelector('a[href*="maps.google.com"]');
+      if (directionsLink) {
+        directionsLink.href = maps.directionsUrl;
+      }
+    }
+    
+    console.log('Maps information loaded successfully');
+    console.log('Loaded maps data:', maps);
+  }
+
+  // Initialize when DOM is loaded
+  document.addEventListener('DOMContentLoaded', function() {
+    loadData();
+    initializeAuthentication();
+  });
+  
+  // Authentication System
+  function initializeAuthentication() {
+    console.log('Initializing authentication system...');
+    
+    // Check if user is already logged in
+    checkLoginStatus();
+    
+    // Add event listeners
+    addAuthEventListeners();
+  }
+  
+  // Check login status on page load
+  function checkLoginStatus() {
+    const user = getCurrentUser();
+    if (user) {
+      showUserInterface(user);
+      console.log('User logged in:', user.name);
+    } else {
+      showAuthButtons();
+      console.log('No user logged in');
+    }
+  }
+  
+  // Get current user from localStorage
+  function getCurrentUser() {
+    const userData = localStorage.getItem('currentUser');
+    return userData ? JSON.parse(userData) : null;
+  }
+  
+  // Save user to localStorage
+  function saveUser(user) {
+    localStorage.setItem('currentUser', JSON.stringify(user));
+  }
+  
+  // Remove user from localStorage
+  function removeUser() {
+    localStorage.removeItem('currentUser');
+  }
+  
+  // Show authentication buttons (login/register)
+  function showAuthButtons() {
+    document.getElementById('authButtons').style.display = 'flex';
+    document.getElementById('userDropdown').style.display = 'none';
+  }
+  
+  // Show user interface (dropdown with user info)
+  function showUserInterface(user) {
+    document.getElementById('authButtons').style.display = 'none';
+    document.getElementById('userDropdown').style.display = 'flex';
+    document.getElementById('userDisplayName').textContent = user.name;
+  }
+  
+  // Add all authentication event listeners
+  function addAuthEventListeners() {
+    // Login form submission
+    document.getElementById('loginSubmitBtn').addEventListener('click', handleLogin);
+    
+    // Register form submission
+    document.getElementById('registerSubmitBtn').addEventListener('click', handleRegister);
+    
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+    
+    // Password visibility toggles
+    document.getElementById('toggleLoginPassword').addEventListener('click', () => togglePasswordVisibility('loginPassword', 'toggleLoginPassword'));
+    document.getElementById('toggleRegisterPassword').addEventListener('click', () => togglePasswordVisibility('registerPassword', 'toggleRegisterPassword'));
+    document.getElementById('toggleConfirmPassword').addEventListener('click', () => togglePasswordVisibility('confirmPassword', 'toggleConfirmPassword'));
+    
+    // Form validation on input
+    addInputValidation();
+  }
+  
+  // Handle login form submission
+  function handleLogin(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const rememberMe = document.getElementById('rememberMe').checked;
+    
+    // Validate form
+    if (!validateLoginForm(email, password)) {
+      return;
+    }
+    
+    // Show loading state
+    setButtonLoading('loginSubmitBtn', true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      // For demo purposes, accept any email/password combination
+      const user = {
+        id: Date.now(),
+        name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+        email: email,
+        loginTime: new Date().toISOString()
+      };
+      
+      // Save user
+      saveUser(user);
+      
+      // Show success message
+      showNotification('Login successful! Welcome back.', 'success');
+      
+      // Update UI
+      showUserInterface(user);
+      
+      // Reset form and close modal
+      resetForm('loginForm');
+      bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+      
+      setButtonLoading('loginSubmitBtn', false);
+    }, 1500);
+  }
+  
+  // Handle register form submission
+  function handleRegister(e) {
+    e.preventDefault();
+    
+    const firstName = document.getElementById('registerFirstName').value.trim();
+    const lastName = document.getElementById('registerLastName').value.trim();
+    const email = document.getElementById('registerEmail').value.trim();
+    const password = document.getElementById('registerPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+    
+    // Validate form
+    if (!validateRegisterForm(firstName, lastName, email, password, confirmPassword, agreeTerms)) {
+      return;
+    }
+    
+    // Show loading state
+    setButtonLoading('registerSubmitBtn', true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      const user = {
+        id: Date.now(),
+        name: firstName + ' ' + lastName,
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        registrationTime: new Date().toISOString()
+      };
+      
+      // Save user
+      saveUser(user);
+      
+      // Show success message
+      showNotification('Registration successful! Welcome to CellInfo.', 'success');
+      
+      // Update UI
+      showUserInterface(user);
+      
+      // Reset form and close modal
+      resetForm('registerForm');
+      bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+      
+      setButtonLoading('registerSubmitBtn', false);
+    }, 2000);
+  }
+  
+  // Handle logout
+  function handleLogout(e) {
+    e.preventDefault();
+    
+    // Remove user data
+    removeUser();
+    
+    // Show success message
+    showNotification('You have been logged out successfully.', 'info');
+    
+    // Update UI
+    showAuthButtons();
+    
+    console.log('User logged out');
+  }
+  
+  // Validate login form
+  function validateLoginForm(email, password) {
+    let isValid = true;
+    
+    // Clear previous errors
+    clearFieldError('loginEmail');
+    clearFieldError('loginPassword');
+    
+    // Email validation
+    if (!email) {
+      showFieldError('loginEmail', 'Email is required');
+      isValid = false;
+    } else if (!isValidEmail(email)) {
+      showFieldError('loginEmail', 'Please enter a valid email address');
+      isValid = false;
+    }
+    
+    // Password validation
+    if (!password) {
+      showFieldError('loginPassword', 'Password is required');
+      isValid = false;
+    } else if (password.length < 6) {
+      showFieldError('loginPassword', 'Password must be at least 6 characters');
+      isValid = false;
+    }
+    
+    return isValid;
+  }
+  
+  // Validate register form
+  function validateRegisterForm(firstName, lastName, email, password, confirmPassword, agreeTerms) {
+    let isValid = true;
+    
+    // Clear previous errors
+    clearFieldError('registerFirstName');
+    clearFieldError('registerLastName');
+    clearFieldError('registerEmail');
+    clearFieldError('registerPassword');
+    clearFieldError('confirmPassword');
+    clearFieldError('agreeTerms');
+    
+    // First name validation
+    if (!firstName) {
+      showFieldError('registerFirstName', 'First name is required');
+      isValid = false;
+    } else if (firstName.length < 2) {
+      showFieldError('registerFirstName', 'First name must be at least 2 characters');
+      isValid = false;
+    }
+    
+    // Last name validation
+    if (!lastName) {
+      showFieldError('registerLastName', 'Last name is required');
+      isValid = false;
+    } else if (lastName.length < 2) {
+      showFieldError('registerLastName', 'Last name must be at least 2 characters');
+      isValid = false;
+    }
+    
+    // Email validation
+    if (!email) {
+      showFieldError('registerEmail', 'Email is required');
+      isValid = false;
+    } else if (!isValidEmail(email)) {
+      showFieldError('registerEmail', 'Please enter a valid email address');
+      isValid = false;
+    }
+    
+    // Password validation
+    if (!password) {
+      showFieldError('registerPassword', 'Password is required');
+      isValid = false;
+    } else if (password.length < 8) {
+      showFieldError('registerPassword', 'Password must be at least 8 characters');
+      isValid = false;
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(password)) {
+      showFieldError('registerPassword', 'Password must contain uppercase, lowercase, and number');
+      isValid = false;
+    }
+    
+    // Confirm password validation
+    if (!confirmPassword) {
+      showFieldError('confirmPassword', 'Please confirm your password');
+      isValid = false;
+    } else if (password !== confirmPassword) {
+      showFieldError('confirmPassword', 'Passwords do not match');
+      isValid = false;
+    }
+    
+    // Terms agreement validation
+    if (!agreeTerms) {
+      showFieldError('agreeTerms', 'You must agree to the terms and conditions');
+      isValid = false;
+    }
+    
+    return isValid;
+  }
+  
+  // Show field error
+  function showFieldError(fieldId, message) {
+    const field = document.getElementById(fieldId);
+    const errorDiv = document.getElementById(fieldId + 'Error');
+    
+    field.classList.add('is-invalid');
+    if (errorDiv) {
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+    }
+  }
+  
+  // Clear field error
+  function clearFieldError(fieldId) {
+    const field = document.getElementById(fieldId);
+    const errorDiv = document.getElementById(fieldId + 'Error');
+    
+    field.classList.remove('is-invalid');
+    if (errorDiv) {
+      errorDiv.textContent = '';
+      errorDiv.style.display = 'none';
+    }
+  }
+  
+  // Validate email format
+  function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+  
+  // Toggle password visibility
+  function togglePasswordVisibility(passwordFieldId, toggleButtonId) {
+    const passwordField = document.getElementById(passwordFieldId);
+    const toggleButton = document.getElementById(toggleButtonId);
+    const icon = toggleButton.querySelector('i');
+    
+    if (passwordField.type === 'password') {
+      passwordField.type = 'text';
+      icon.classList.remove('bi-eye');
+      icon.classList.add('bi-eye-slash');
+    } else {
+      passwordField.type = 'password';
+      icon.classList.remove('bi-eye-slash');
+      icon.classList.add('bi-eye');
+    }
+  }
+  
+  // Set button loading state
+  function setButtonLoading(buttonId, loading) {
+    const button = document.getElementById(buttonId);
+    if (loading) {
+      button.classList.add('btn-loading');
+      button.disabled = true;
+    } else {
+      button.classList.remove('btn-loading');
+      button.disabled = false;
+    }
+  }
+  
+  // Reset form
+  function resetForm(formId) {
+    const form = document.getElementById(formId);
+    form.reset();
+    
+    // Clear all validation errors
+    const invalidFields = form.querySelectorAll('.is-invalid');
+    invalidFields.forEach(field => field.classList.remove('is-invalid'));
+    
+    const errorDivs = form.querySelectorAll('.invalid-feedback');
+    errorDivs.forEach(div => {
+      div.textContent = '';
+      div.style.display = 'none';
+    });
+  }
+  
+  // Add input validation listeners
+  function addInputValidation() {
+    // Real-time validation for login form
+    document.getElementById('loginEmail').addEventListener('blur', function() {
+      const email = this.value.trim();
+      clearFieldError('loginEmail');
+      if (email && !isValidEmail(email)) {
+        showFieldError('loginEmail', 'Please enter a valid email address');
+      }
+    });
+    
+    // Real-time validation for register form
+    document.getElementById('registerEmail').addEventListener('blur', function() {
+      const email = this.value.trim();
+      clearFieldError('registerEmail');
+      if (email && !isValidEmail(email)) {
+        showFieldError('registerEmail', 'Please enter a valid email address');
+      }
+    });
+    
+    document.getElementById('confirmPassword').addEventListener('input', function() {
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = this.value;
+      clearFieldError('confirmPassword');
+      if (confirmPassword && password !== confirmPassword) {
+        showFieldError('confirmPassword', 'Passwords do not match');
+      }
+    });
+  }
+  
+  // Show notification
+  function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'} notification-toast`;
+    notification.innerHTML = `
+      <div class="d-flex align-items-center">
+        <i class="bi bi-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+        <span>${message}</span>
+        <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+      </div>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+      min-width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border: none;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+      if (notification.parentElement) {
+        notification.remove();
+      }
+    }, 5000);
+  }
+
+  // Initialize comparison functionality
+  function initializeComparison() {
+    if (!phoneData.comparisons) return;
+    
+    // Populate phone selectors
+    populatePhoneSelectors();
+    
+    // Add event listeners
+    document.getElementById('compareBtn').addEventListener('click', comparePhones);
+    document.getElementById('clearBtn').addEventListener('click', clearSelection);
+    document.getElementById('phone1Select').addEventListener('change', updateCompareButton);
+    document.getElementById('phone2Select').addEventListener('change', updateCompareButton);
+    
+    // Export functionality
+    document.getElementById('exportPdfBtn').addEventListener('click', exportToPDF);
+    document.getElementById('shareBtn').addEventListener('click', shareComparison);
+    document.getElementById('saveBtn').addEventListener('click', saveComparison);
+  }
+
+  // Populate phone selectors with available phones
+  function populatePhoneSelectors() {
+    const phone1Select = document.getElementById('phone1Select');
+    const phone2Select = document.getElementById('phone2Select');
+    
+    if (!phoneData.comparisons.allPhones) return;
+    
+    Object.entries(phoneData.comparisons.allPhones).forEach(([key, phone]) => {
+      const option1 = document.createElement('option');
+      option1.value = key;
+      option1.textContent = `${phone.brand} ${phone.name} - $${phone.price}`;
+      phone1Select.appendChild(option1);
+      
+      const option2 = document.createElement('option');
+      option2.value = key;
+      option2.textContent = `${phone.brand} ${phone.name} - $${phone.price}`;
+      phone2Select.appendChild(option2);
+    });
+  }
+
+  // Update compare button state
+  function updateCompareButton() {
+    const phone1 = document.getElementById('phone1Select').value;
+    const phone2 = document.getElementById('phone2Select').value;
+    const compareBtn = document.getElementById('compareBtn');
+    
+    compareBtn.disabled = !phone1 || !phone2 || phone1 === phone2;
+  }
+
+  // Quick compare function for preset combinations
+  function quickCompare(phone1Key, phone2Key) {
+    document.getElementById('phone1Select').value = phone1Key;
+    document.getElementById('phone2Select').value = phone2Key;
+    updateCompareButton();
+    comparePhones();
+  }
+  
+  // Make quickCompare globally accessible
+  window.quickCompare = quickCompare;
+
+  // Main comparison function
+  function comparePhones() {
+    const phone1Key = document.getElementById('phone1Select').value;
+    const phone2Key = document.getElementById('phone2Select').value;
+    
+    if (!phone1Key || !phone2Key || phone1Key === phone2Key) return;
+    
+    const phone1 = phoneData.comparisons.allPhones[phone1Key];
+    const phone2 = phoneData.comparisons.allPhones[phone2Key];
+    
+    // Show loading
+    document.getElementById('comparisonLoading').style.display = 'block';
+    document.getElementById('defaultComparisons').style.display = 'none';
+    
+    // Simulate loading delay for better UX
+    setTimeout(() => {
+      generateComparison(phone1, phone2);
+      document.getElementById('comparisonLoading').style.display = 'none';
+      document.getElementById('comparisonResults').style.display = 'block';
+    }, 1500);
+  }
+
+  // Generate comparison content
+  function generateComparison(phone1, phone2) {
+    // Generate phone overview cards
+    generatePhoneOverview(phone1, phone2);
+    
+    // Generate category comparisons
+    generateCategoryComparisons(phone1, phone2);
+  }
+
+  // Generate phone overview cards
+  function generatePhoneOverview(phone1, phone2) {
+    const container = document.getElementById('phoneOverview');
+    
+    container.innerHTML = `
+      <div class="col-md-6">
+        <div class="comparison-card">
+          <div class="phone-header">
+            <img src="${phone1.image}" alt="${phone1.name}" class="phone-image">
+            <div class="phone-name">${phone1.name}</div>
+            <div class="phone-price">$${phone1.price}</div>
+            <span class="overall-score">Score: ${phone1.overall_score}/100</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-fill" style="width: ${phone1.overall_score}%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="comparison-card">
+          <div class="phone-header">
+            <img src="${phone2.image}" alt="${phone2.name}" class="phone-image">
+            <div class="phone-name">${phone2.name}</div>
+            <div class="phone-price">$${phone2.price}</div>
+            <span class="overall-score">Score: ${phone2.overall_score}/100</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-fill" style="width: ${phone2.overall_score}%"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Generate category comparisons
+  function generateCategoryComparisons(phone1, phone2) {
+    const container = document.getElementById('categoryComparisons');
+    container.innerHTML = '';
+    
+    phoneData.comparisons.categories.forEach(category => {
+      const categorySection = document.createElement('div');
+      categorySection.className = 'category-section';
+      
+      categorySection.innerHTML = `
+        <div class="category-header">
+          <div class="category-icon">
+            <i class="bi ${category.icon}"></i>
+          </div>
+          <h3 class="category-title">${category.name}</h3>
+        </div>
+        <div class="table-responsive">
+          <table class="advanced-table table">
+            <thead>
+              <tr>
+                <th style="width: 30%">Specification</th>
+                <th style="width: 35%">${phone1.name}</th>
+                <th style="width: 35%">${phone2.name}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${generateCategoryRows(category.fields, phone1, phone2)}
+            </tbody>
+          </table>
+        </div>
+      `;
+      
+      container.appendChild(categorySection);
+    });
+  }
+
+  // Generate table rows for category comparison
+  function generateCategoryRows(fields, phone1, phone2) {
+    return fields.map(field => {
+      const value1 = phone1.specs[field] || 'N/A';
+      const value2 = phone2.specs[field] || 'N/A';
+      const fieldName = formatFieldName(field);
+      
+      // Determine winner for numerical values
+      const winner = determineWinner(field, value1, value2);
+      
+      return `
+        <tr>
+          <td class="spec-label">${fieldName}</td>
+          <td class="${winner === 1 ? 'winner-cell' : ''}">
+            ${formatSpecValue(field, value1)}
+          </td>
+          <td class="${winner === 2 ? 'winner-cell' : ''}">
+            ${formatSpecValue(field, value2)}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Format field names for display
+  function formatFieldName(field) {
+    const fieldNames = {
+      'processor': 'Processor',
+      'ram': 'RAM',
+      'storage': 'Storage',
+      'antutu_score': 'AnTuTu Score',
+      'gpu': 'GPU',
+      'screen_size': 'Screen Size',
+      'resolution': 'Resolution',
+      'refresh_rate': 'Refresh Rate',
+      'brightness': 'Peak Brightness',
+      'display_type': 'Display Type',
+      'main_camera': 'Main Camera',
+      'ultra_wide': 'Ultra Wide',
+      'telephoto': 'Telephoto',
+      'front_camera': 'Front Camera',
+      'video_recording': 'Video Recording',
+      'battery_capacity': 'Battery Capacity',
+      'charging_speed': 'Charging Speed',
+      'wireless_charging': 'Wireless Charging',
+      'battery_life': 'Battery Life',
+      'weight': 'Weight',
+      'thickness': 'Thickness',
+      'build_material': 'Build Material',
+      'water_resistance': 'Water Resistance',
+      'colors': 'Available Colors',
+      'network': 'Network',
+      'wifi': 'Wi-Fi',
+      'bluetooth': 'Bluetooth',
+      'nfc': 'NFC',
+      'usb': 'USB'
+    };
+    
+    return fieldNames[field] || field;
+  }
+
+  // Format spec values for display
+  function formatSpecValue(field, value) {
+    if (Array.isArray(value)) {
+      return value.join(', ');
+    }
+    
+    if (field === 'antutu_score' && typeof value === 'number') {
+      return value.toLocaleString();
+    }
+    
+    return value;
+  }
+
+  // Determine winner for comparison
+  function determineWinner(field, value1, value2) {
+    // For numerical comparisons (higher is better)
+    const higherBetterFields = ['antutu_score', 'battery_capacity', 'charging_speed', 'wireless_charging'];
+    // For numerical comparisons (lower is better)
+    const lowerBetterFields = ['weight', 'thickness'];
+    
+    if (higherBetterFields.includes(field)) {
+      const num1 = parseFloat(value1) || 0;
+      const num2 = parseFloat(value2) || 0;
+      if (num1 > num2) return 1;
+      if (num2 > num1) return 2;
+    }
+    
+    if (lowerBetterFields.includes(field)) {
+      const num1 = parseFloat(value1) || Infinity;
+      const num2 = parseFloat(value2) || Infinity;
+      if (num1 < num2) return 1;
+      if (num2 < num1) return 2;
+    }
+    
+    // For refresh rate comparison
+    if (field === 'refresh_rate') {
+      const hz1 = parseInt(value1) || 0;
+      const hz2 = parseInt(value2) || 0;
+      if (hz1 > hz2) return 1;
+      if (hz2 > hz1) return 2;
+    }
+    
+    // For camera comparison (extract MP)
+    if (field.includes('camera') && field !== 'video_recording') {
+      const mp1 = parseInt(value1) || 0;
+      const mp2 = parseInt(value2) || 0;
+      if (mp1 > mp2) return 1;
+      if (mp2 > mp1) return 2;
+    }
+    
+    return 0; // No clear winner
+  }
+
+  // Clear selection
+  function clearSelection() {
+    document.getElementById('phone1Select').value = '';
+    document.getElementById('phone2Select').value = '';
+    document.getElementById('comparisonResults').style.display = 'none';
+    document.getElementById('defaultComparisons').style.display = 'block';
+    updateCompareButton();
+  }
+
+  // Export to PDF (placeholder)
+  function exportToPDF() {
+    alert('PDF export functionality would be implemented here using libraries like jsPDF or Puppeteer.');
+  }
+
+  // Share comparison (placeholder)
+  function shareComparison() {
+    const phone1 = document.getElementById('phone1Select');
+    const phone2 = document.getElementById('phone2Select');
+    const phone1Name = phone1.options[phone1.selectedIndex].text;
+    const phone2Name = phone2.options[phone2.selectedIndex].text;
+    
+    const shareData = {
+      title: 'Phone Comparison - CellInfo',
+      text: `Compare ${phone1Name} vs ${phone2Name}`,
+      url: window.location.href
+    };
+    
+    if (navigator.share) {
+      navigator.share(shareData);
+    } else {
+      // Fallback to copying URL
+      navigator.clipboard.writeText(window.location.href);
+      alert('Comparison link copied to clipboard!');
+    }
+  }
+
+  // Save comparison (placeholder)
+  function saveComparison() {
+    const phone1Key = document.getElementById('phone1Select').value;
+    const phone2Key = document.getElementById('phone2Select').value;
+    
+    const savedComparisons = JSON.parse(localStorage.getItem('savedComparisons') || '[]');
+    const newComparison = {
+      id: Date.now(),
+      phone1: phone1Key,
+      phone2: phone2Key,
+      timestamp: new Date().toISOString()
+    };
+    
+    savedComparisons.push(newComparison);
+    localStorage.setItem('savedComparisons', JSON.stringify(savedComparisons));
+    
+    alert('Comparison saved successfully!');
+  }
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Navbar background on scroll
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.style.background = 'rgba(0, 0, 0, 0.98)';
+    } else {
+      navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+    }
+  });
+</script>
+
+</body>
+</html>

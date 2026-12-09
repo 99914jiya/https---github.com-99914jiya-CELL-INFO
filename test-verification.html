@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact and Maps Data Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f0f0f0; }
+        .test-section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .test-result { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Contact and Maps Data Verification Test</h1>
+    
+    <div class="test-section">
+        <h2>1. JSON Data Loading Test</h2>
+        <div id="json-test"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Contact Data Structure Test</h2>
+        <div id="contact-test"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Maps Data Structure Test</h2>
+        <div id="maps-test"></div>
+    </div>
+
+    <script>
+        // Test data loading
+        async function runTests() {
+            try {
+                // Load JSON data
+                const response = await fetch('data.json');
+                const data = await response.json();
+                
+                document.getElementById('json-test').innerHTML = 
+                    '<div class="test-result success">✓ JSON file loaded successfully</div>';
+                
+                // Test contact data
+                if (data.contact) {
+                    let contactTest = '<div class="test-result success">✓ Contact data found</div>';
+                    contactTest += '<h3>Contact Data Preview:</h3>';
+                    contactTest += '<pre>' + JSON.stringify(data.contact, null, 2) + '</pre>';
+                    
+                    // Test required fields
+                    const requiredFields = ['company', 'address', 'phone', 'email', 'businessHours'];
+                    let missingFields = [];
+                    
+                    requiredFields.forEach(field => {
+                        if (!data.contact[field]) {
+                            missingFields.push(field);
+                        }
+                    });
+                    
+                    if (missingFields.length === 0) {
+                        contactTest += '<div class="test-result success">✓ All required contact fields present</div>';
+                    } else {
+                        contactTest += '<div class="test-result error">✗ Missing contact fields: ' + missingFields.join(', ') + '</div>';
+                    }
+                    
+                    document.getElementById('contact-test').innerHTML = contactTest;
+                } else {
+                    document.getElementById('contact-test').innerHTML = 
+                        '<div class="test-result error">✗ Contact data not found</div>';
+                }
+                
+                // Test maps data
+                if (data.maps) {
+                    let mapsTest = '<div class="test-result success">✓ Maps data found</div>';
+                    mapsTest += '<h3>Maps Data Preview:</h3>';
+                    mapsTest += '<pre>' + JSON.stringify(data.maps, null, 2) + '</pre>';
+                    
+                    // Test required fields
+                    const requiredFields = ['title', 'embedUrl', 'coordinates'];
+                    let missingFields = [];
+                    
+                    requiredFields.forEach(field => {
+                        if (!data.maps[field]) {
+                            missingFields.push(field);
+                        }
+                    });
+                    
+                    if (missingFields.length === 0) {
+                        mapsTest += '<div class="test-result success">✓ All required maps fields present</div>';
+                    } else {
+                        mapsTest += '<div class="test-result error">✗ Missing maps fields: ' + missingFields.join(', ') + '</div>';
+                    }
+                    
+                    // Test embed URL validity
+                    if (data.maps.embedUrl && data.maps.embedUrl.includes('google.com/maps/embed')) {
+                        mapsTest += '<div class="test-result success">✓ Valid Google Maps embed URL</div>';
+                    } else {
+                        mapsTest += '<div class="test-result error">✗ Invalid or missing Google Maps embed URL</div>';
+                    }
+                    
+                    document.getElementById('maps-test').innerHTML = mapsTest;
+                } else {
+                    document.getElementById('maps-test').innerHTML = 
+                        '<div class="test-result error">✗ Maps data not found</div>';
+                }
+                
+            } catch (error) {
+                document.getElementById('json-test').innerHTML = 
+                    '<div class="test-result error">✗ Error loading JSON: ' + error.message + '</div>';
+            }
+        }
+        
+        // Run tests when page loads
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>
